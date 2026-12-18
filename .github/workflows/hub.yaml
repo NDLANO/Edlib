@@ -146,13 +146,20 @@ jobs:
     if: inputs.version && !inputs.deploy
     needs: [test, phpstan]
     runs-on: ubuntu-22.04
+    permissions:
+      contents: read
+      packages: write
     steps:
+      - name: Resolve image name
+        id: image
+        run: echo "name=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/edlib-hub" >> "$GITHUB_OUTPUT"
+
       - name: Log in to GitHub Container Registry
         uses: docker/login-action@v3
         with:
           registry: ghcr.io
-          username: cerpusbot
-          password: ${{ secrets.CERPUSBOT_SECRET }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v3
@@ -167,7 +174,7 @@ jobs:
         uses: docker/metadata-action@v5
         with:
           images: |
-            name=ghcr.io/cerpus/edlib-hub
+            name=${{ steps.image.outputs.name }}
           tags: |
             type=raw,value=${{ inputs.version }},prefix=php-
             ${{ inputs.enable_latest && github.ref_name == 'master' && 'type=raw,value=latest,prefix=php-' || '' }}
@@ -185,13 +192,14 @@ jobs:
           push: true
           target: prod
           tags: ${{ steps.php_meta.outputs.tags }}
+          labels: ${{ steps.php_meta.outputs.labels }}
 
       - name: Gather Docker metadata for web image
         id: web_meta
         uses: docker/metadata-action@v5
         with:
           images: |
-            name=ghcr.io/cerpus/edlib-hub
+            name=${{ steps.image.outputs.name }}
           tags: |
             type=raw,value=${{ inputs.version }},prefix=web-
             ${{ inputs.enable_latest && github.ref_name == 'master' && 'type=raw,value=latest,prefix=web-' || '' }}
@@ -206,3 +214,4 @@ jobs:
           push: true
           target: web
           tags: ${{ steps.web_meta.outputs.tags }}
+          labels: ${{ steps.web_meta.outputs.labels }}
