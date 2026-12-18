@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Integration\Traits;
 
 use App\ContentVersion;
+use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Tests\Integration\Traits\Stubs\VersionableStubClass;
@@ -68,11 +69,14 @@ class VersionableTest extends TestCase
         $version = ContentVersion::factory()->create([
             'id' => $versionable->version_id,
         ]);
+        // created_at has millisecond precision, so set distinct timestamps to get a deterministic order
         $child1 = ContentVersion::factory()->create([
             'parent_id' => $version->id,
+            'created_at' => Carbon::now()->subSecond(),
         ]);
         $child2 = ContentVersion::factory()->create([
             'parent_id' => $version->id,
+            'created_at' => Carbon::now(),
         ]);
 
         $result = $versionable->getChildren();
