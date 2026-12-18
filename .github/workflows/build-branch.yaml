@@ -10,7 +10,6 @@ on:
 
 permissions:
   contents: read
-  packages: write
 
 jobs:
   get_variables:
@@ -42,6 +41,9 @@ jobs:
   build_image_hub:
     name: Hub
     needs: get_variables
+    permissions:
+      contents: read
+      packages: write
     uses: ./.github/workflows/hub.yaml
     with:
       version: ${{ needs.get_variables.outputs.commitSha }}
@@ -53,6 +55,9 @@ jobs:
   build_image_content_author:
     name: Content author
     needs: get_variables
+    permissions:
+      contents: read
+      packages: write
     uses: ./.github/workflows/contentauthor.yaml
     with:
       version: ${{ needs.get_variables.outputs.commitSha }}
