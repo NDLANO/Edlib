@@ -207,7 +207,7 @@ services:
       - mailpit_data:/data
 
   meilisearch:
-    image: getmeili/meilisearch:v1.8
+    image: getmeili/meilisearch:v1.12
     environment:
       MEILI_NO_ANALYTICS: 'true'
       MEILI_MASTER_KEY: masterkey1234567
@@ -268,7 +268,7 @@ services:
   # =====
   # Misc.
   # =====
-  
+
   docs:
     image: node:16-alpine
     command: [sh, -c, 'yarn && yarn run start --host=0.0.0.0 --port=80']
