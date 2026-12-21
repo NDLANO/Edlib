@@ -128,6 +128,8 @@ services:
   contentauthor-watch:
     image: node:16-alpine
     command: [sh, -c, 'npm ci && npm run watch']
+    depends_on:
+      contentauthor-startup: { condition: service_completed_successfully }
     volumes:
       - npm_cache:/root/.npm
       - ./sourcecode/apis/contentauthor:/srv/www/contentauthor
