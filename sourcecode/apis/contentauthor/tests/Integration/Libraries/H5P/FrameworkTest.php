@@ -105,14 +105,14 @@ final class FrameworkTest extends TestCase
         $this->assertSame(2, $library->major_version);
         $this->assertSame(4, $library->minor_version);
         $this->assertSame(6, $library->patch_version);
-        $this->assertSame(1, $library->runnable);
-        $this->assertSame(0, $library->fullscreen);
+        $this->assertEquals(1, $library->runnable);
+        $this->assertEquals(0, $library->fullscreen);
         $this->assertSame('E1, E2', $library->embed_types);
         $this->assertSame('PJ1, PJ2', $library->preloaded_js);
         $this->assertSame('PC1, PC2', $library->preloaded_css);
         $this->assertSame('H5P.Dc1, H5P.Dc2', $library->drop_library_css);
         $this->assertSame('', $library->semantics);
-        $this->assertSame(1, $library->has_icon);
+        $this->assertEquals(1, $library->has_icon);
         $this->assertSame(true, $library->patch_version_in_folder_name);
         $metadata = json_decode($library->metadata_settings, flags: JSON_THROW_ON_ERROR);
         $this->assertFalse($metadata->disable);

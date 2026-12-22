@@ -41,8 +41,11 @@ class AdminController extends Controller
         ])
             ->groupBy('id')
             ->orderBy('name')
+            ->orderBy('major_version')
+            ->orderBy('minor_version')
             ->get()
-            ->filter(fn(H5PLibrary $library) => $library->supportsMaxScore());
+            ->filter(fn(H5PLibrary $library) => $library->contents_count > 0 && $library->supportsMaxScore())
+            ->values();
 
         $config = resolve(AdminConfig::class);
         $config->addPresaveScripts();

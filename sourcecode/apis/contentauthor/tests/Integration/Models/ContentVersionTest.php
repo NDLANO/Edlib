@@ -139,7 +139,7 @@ class ContentVersionTest extends TestCase
     {
         $this->expectException(ModelNotFoundException::class);
 
-        ContentVersion::latestLeaf('123');
+        ContentVersion::latestLeaf('0a4c1f7e-52a4-4b61-8f52-6f1c5f0a0123');
     }
 
     #[DataProvider('providerLinearVersioning')]

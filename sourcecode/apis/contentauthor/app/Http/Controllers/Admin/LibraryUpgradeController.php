@@ -103,8 +103,8 @@ class LibraryUpgradeController extends Controller
                     'hubUpgradeMessage' => '',
                     'hubAvailable' => false,
                     'canRebuild' => !empty($library->id),
-                    'createdTs' => $library->created_at->timestamp,
-                    'updatedTs' => $library->updated_at->timestamp,
+                    'createdTs' => $library->created_at?->timestamp ?? 0,
+                    'updatedTs' => $library->updated_at?->timestamp ?? 0,
                 ];
 
                 if ($library->runnable) {

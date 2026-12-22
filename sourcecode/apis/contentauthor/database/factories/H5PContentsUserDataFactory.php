@@ -21,7 +21,7 @@ class H5PContentsUserDataFactory extends Factory
             'data' => null,
             'preload' => 1,
             'invalidate' => 1,
-            'updated_at' => $this->faker->unixTime,
+            'updated_at' => $this->faker->dateTime(),
             'context' => $this->faker->unique()->uuid,
         ];
     }

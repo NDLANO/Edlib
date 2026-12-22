@@ -42,11 +42,11 @@ class CollaboratorContextTest extends TestCase
 
     public function testUpdateContext()
     {
-        CollaboratorContext::factory()->create(['system_id' => 'mysystem', 'context_id' => 'mycontext', 'timestamp' => Carbon::now()->timestamp - 2]);
+        CollaboratorContext::factory()->create(['system_id' => 'mysystem', 'context_id' => 'mycontext', 'timestamp' => Carbon::now()->subSeconds(2)]);
         $collaborators = json_decode(json_encode([
             [
                 'type' => 'user',
-                'authId' => '1234',
+                'authId' => 'b7b1a7de-6f0c-4d3b-9b0e-0d6f3f0f1234',
             ],
         ]));
 
@@ -74,10 +74,10 @@ class CollaboratorContextTest extends TestCase
 
     public function testUserHasAccess()
     {
-        $userId = '1234';
+        $userId = 'b7b1a7de-6f0c-4d3b-9b0e-0d6f3f0f1234';
         $article = Article::factory()->create();
         $this->assertFalse(CollaboratorContext::isUserCollaborator($userId, $article->id));
-        $this->assertFalse(CollaboratorContext::isUserCollaborator('just', 'kidding'));
+        $this->assertFalse(CollaboratorContext::isUserCollaborator('0a4c1f7e-52a4-4b61-8f52-6f1c5f0a0001', 'kidding'));
 
         CollaboratorContext::factory()->create(
             [
@@ -87,7 +87,7 @@ class CollaboratorContextTest extends TestCase
         );
 
         $this->assertTrue(CollaboratorContext::isUserCollaborator($userId, $article->id));
-        $this->assertFalse(CollaboratorContext::isUserCollaborator('abc', $article->id));
+        $this->assertFalse(CollaboratorContext::isUserCollaborator('0a4c1f7e-52a4-4b61-8f52-6f1c5f0a0002', $article->id));
         $this->assertFalse(CollaboratorContext::isUserCollaborator($userId, 'some-id'));
     }
 }

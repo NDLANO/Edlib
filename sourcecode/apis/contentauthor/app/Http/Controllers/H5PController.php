@@ -214,7 +214,9 @@ class H5PController extends Controller
         $h5pCore = resolve(H5PCore::class);
 
         /** @var H5PContent $h5pContent */
-        $h5pContent = H5PContent::with(['library', 'ndlaMapper', 'metadata'])->find($id);
+        // Don't eager load ndlaMapper: ca_id is a string column, and Laravel inlines the integer
+        // ids when eager loading, which Postgres refuses to compare. Lazy loading binds the id.
+        $h5pContent = H5PContent::with(['library', 'metadata'])->find($id);
 
         /** @var H5PAdapterInterface $adapter */
         $adapter = app(H5PAdapterInterface::class);

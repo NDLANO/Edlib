@@ -229,7 +229,7 @@ class AdminH5PTranslation
             ->where('h5p_contents.id', '>', $params->count() > 0 ? $params->keys()->last() : 0)
             ->orderBy('h5p_contents.id');
 
-        $response->left = $contentQuery->select(DB::raw('count(distinct(h5p_contents.id)) as total'))->first()->getAttribute('total');
+        $response->left = $contentQuery->clone()->reorder()->distinct()->count('h5p_contents.id');
         if ($response->left > 0) {
             $contents = $contentQuery
                 ->select([DB::raw('distinct(h5p_contents.id) as id'), 'h5p_contents.parameters'])

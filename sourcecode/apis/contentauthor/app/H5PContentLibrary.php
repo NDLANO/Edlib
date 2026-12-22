@@ -13,5 +13,8 @@ class H5PContentLibrary extends Model
 
     protected $guarded = [];
 
+    // The table has no id column
+    public $incrementing = false;
+
     public $timestamps = false;
 }

@@ -167,8 +167,8 @@ class H5PLibraryTest extends TestCase
             'content_id' => $content->id,
             'library_id' => $library->id,
             'dependency_type' => 'preloaded',
-            'weight' => 'preloaded',
-            'drop_css' => 'preloaded',
+            'weight' => 1,
+            'drop_css' => 0,
         ]);
 
         $this->assertFalse(H5PLibrary::canBeDeleted($library->id));
@@ -186,5 +186,33 @@ class H5PLibraryTest extends TestCase
         $library = H5PLibrary::factory()->create();
 
         $this->assertTrue(H5PLibrary::canBeDeleted($library->id, 0));
+    }
+
+    public function test_getAddons(): void
+    {
+        $addTo = '{"content":{"types":[{"text":{"regex":"/x/"}}]}}';
+        H5PLibrary::factory()->create();
+        $addon = H5PLibrary::factory()->create([
+            'name' => 'H5P.MathDisplay',
+            'major_version' => 2,
+            'add_to' => $addTo,
+            'preloaded_js' => 'a.js',
+            'preloaded_css' => 'a.css',
+        ]);
+
+        $addons = (new H5PLibrary())->getAddons();
+
+        $this->assertCount(1, $addons);
+        $this->assertEquals([
+            'libraryId' => $addon->id,
+            'addTo' => $addTo,
+            'machineName' => 'H5P.MathDisplay',
+            'majorVersion' => 2,
+            'minorVersion' => 2,
+            'patchVersion' => 3,
+            'preloadedJs' => 'a.js',
+            'preloadedCss' => 'a.css',
+            'patchVersionInFolderName' => false,
+        ], $addons[0]);
     }
 }

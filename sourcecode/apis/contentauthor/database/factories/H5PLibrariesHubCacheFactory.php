@@ -26,7 +26,7 @@ class H5PLibrariesHubCacheFactory extends Factory
             'description' => $this->faker->sentences(3, true),
             'icon' => $this->faker->url . '/icon.svg',
             'is_recommended' => 0,
-            'popularity' => $this->faker->numberBetween(0, 100000),
+            'popularity' => $this->faker->numberBetween(0, 30000),
             'screenshots' => json_encode([
                 $this->faker->url . '/image01.jpg',
                 $this->faker->url . '/image02.jpg',

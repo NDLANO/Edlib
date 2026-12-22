@@ -97,7 +97,9 @@ class EnsureVersionExists extends Command
             DB::table('h5p_contents AS h')
                 ->select(['h.id AS h5p_id', 'h.version_id', 'cv.id AS content_version_id'])
                 ->leftJoin('content_versions AS cv', function (JoinClause $join) {
-                    $join->on('cv.content_id', '=', 'h.id')->where('cv.content_type', '=', Content::TYPE_H5P);
+                    // content_id is a string column, Postgres won't compare it to an integer.
+                    // CONCAT is used since there's no string cast that works on both MySQL and Postgres.
+                    $join->on('cv.content_id', '=', DB::raw("CONCAT(h.id, '')"))->where('cv.content_type', '=', Content::TYPE_H5P);
                 })
                 ->orderBy('h.id')
                 ->chunkById(100, function (Collection $rows) use (&$h5pCount) {

@@ -17,6 +17,9 @@ class H5PCollaborator extends Model
 
     protected $table = 'cerpus_contents_shares';
 
+    // The table has no id column
+    public $incrementing = false;
+
     public function setUpdatedAt($value)
     {
         // Do nothing.

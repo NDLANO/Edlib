@@ -97,6 +97,7 @@ jobs:
         image: postgres:16-alpine
         env:
           POSTGRES_PASSWORD: thepgpassword
+          POSTGRES_DB: contentauthor_test
         ports:
           - 5432:5432
         options: >-
@@ -135,6 +136,20 @@ jobs:
             -e DB_PGSQL_HOST=127.0.0.1 \
             test-image \
             vendor/bin/phpunit --coverage-clover /reports/coverage.xml
+
+      # MigrationsTest covers both databases in the step above
+      - name: Test on PostgreSQL
+        run: |
+          docker run --rm \
+            --network host \
+            -e DB_CONNECTION=pgsql \
+            -e DB_HOST=127.0.0.1 \
+            -e DB_PORT=5432 \
+            -e DB_DATABASE=contentauthor_test \
+            -e DB_USERNAME=postgres \
+            -e DB_PASSWORD=thepgpassword \
+            test-image \
+            vendor/bin/phpunit --no-coverage --exclude-filter MigrationsTest
 
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v5
