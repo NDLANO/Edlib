@@ -37,6 +37,10 @@ class AdminControllerTest extends TestCase
         $library3 = H5PLibrary::factory()->create([
             'name' => 'H5P.Toolbar',
         ]);
+        // Supports max score, but has no content to calculate, so should not be listed
+        H5PLibrary::factory()->create([
+            'patch_version' => 99,
+        ]);
         H5PContent::factory(1)->create([
             'library_id' => $library1->id,
             'max_score' => null,

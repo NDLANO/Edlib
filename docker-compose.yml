@@ -36,7 +36,8 @@ services:
     build:
       context: sourcecode/hub
       target: dev
-    command: [startup-dev.sh]
+    # run from the mounted source, so changes don't require an image rebuild
+    command: [docker/php/startup-dev.sh]
     depends_on:
       certs: { condition: service_completed_successfully }
       meilisearch: { condition: service_healthy }
@@ -114,7 +115,8 @@ services:
       context: ./sourcecode/apis/contentauthor
       dockerfile: Dockerfile
       target: dev
-    command: [startup-dev.sh]
+    # run from the mounted source, so changes don't require an image rebuild
+    command: [docker/php/startup-dev.sh]
     depends_on:
       certs: { condition: service_completed_successfully }
       mysql: { condition: service_healthy }
@@ -128,6 +130,8 @@ services:
   contentauthor-watch:
     image: node:16-alpine
     command: [sh, -c, 'npm ci && npm run watch']
+    depends_on:
+      contentauthor-startup: { condition: service_completed_successfully }
     volumes:
       - npm_cache:/root/.npm
       - ./sourcecode/apis/contentauthor:/srv/www/contentauthor

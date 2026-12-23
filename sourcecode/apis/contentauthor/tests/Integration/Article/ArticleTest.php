@@ -326,10 +326,10 @@ class ArticleTest extends TestCase
     public function testSetParentVersionId()
     {
         $article = Article::factory()->create([
-            'parent_version_id' => 'original_parent_version_id',
+            'parent_version_id' => Str::uuid()->toString(),
         ]);
 
-        $parentVersionId = 'new_parent_version_id';
+        $parentVersionId = Str::uuid()->toString();
 
         $isChanged = $article->setParentVersionId($parentVersionId);
 

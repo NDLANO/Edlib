@@ -29,7 +29,7 @@ class VersioningControllerTest extends TestCase
         $library = H5PLibrary::factory()->create();
         $parent = H5PContent::factory()->create([
             'version_id' => $this->faker->unique()->uuid,
-            'library_id' => '',
+            'library_id' => 0,
         ]);
         $child = H5PContent::factory()->create([
             'version_id' => $this->faker->unique()->uuid,

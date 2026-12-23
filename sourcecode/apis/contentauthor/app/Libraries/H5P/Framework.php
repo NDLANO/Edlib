@@ -500,7 +500,7 @@ class Framework implements \H5PFrameworkInterface, Result
         $H5PContent->content_create_mode = $adapter->getAdapterName();
         $H5PContent->is_draft = $content['is_draft'] ?? 1;
         $H5PContent->language_iso_639_3 = $content['language_iso_639_3'] ?? null;
-        $H5PContent->modify_css = $content['modify_css'] ?? '';
+        $H5PContent->modify_css = $content['modify_css'] ?? false;
 
         $H5PContent->save();
         unset($metadata['title']);

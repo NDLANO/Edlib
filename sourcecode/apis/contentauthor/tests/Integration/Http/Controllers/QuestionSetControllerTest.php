@@ -105,7 +105,7 @@ class QuestionSetControllerTest extends TestCase
         ]);
 
         /** @var Game $game */
-        $game = Game::where('gameType', '=', $gameType->id)
+        $game = Game::where('gametype', '=', $gameType->id)
             ->where('owner', '=', $userId)
             ->where('title', '=', $requestData['title'])
             ->firstOrFail();

@@ -19,7 +19,7 @@ class CollaboratorContextFactory extends Factory
             'type' => 'user',
             'collaborator_id' => $this->faker->uuid,
             'content_id' => $this->faker->uuid,
-            'timestamp' => Carbon::now()->timestamp,
+            'timestamp' => Carbon::now(),
         ];
     }
 }
