@@ -14,5 +14,6 @@ fi
 
 php artisan storage:link --quiet
 php artisan migrate --quiet
+php artisan db:seed --class=ContentAuthorSeeder --quiet
 php artisan scout:index 'App\Models\Content' --quiet
 php artisan scout:sync-index-settings --quiet
